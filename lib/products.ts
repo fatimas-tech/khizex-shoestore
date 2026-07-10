@@ -110,8 +110,30 @@ export const FEATURED_PRODUCTS: Product[] = [
   },
 ];
 
+export function getAllProducts(): Product[] {
+  return FEATURED_PRODUCTS;
+}
+
 export function getFeaturedProducts(): Product[] {
   return FEATURED_PRODUCTS.filter((product) => product.isFeatured);
+}
+
+export function getProductById(id: string): Product | undefined {
+  return FEATURED_PRODUCTS.find((product) => product.id === id);
+}
+
+export function getRelatedProducts(
+  productId: string,
+  limit = 3,
+): Product[] {
+  const product = getProductById(productId);
+  if (!product) {
+    return [];
+  }
+
+  return FEATURED_PRODUCTS.filter(
+    (item) => item.id !== productId && item.category === product.category,
+  ).slice(0, limit);
 }
 
 export function formatPrice(price: number): string {
