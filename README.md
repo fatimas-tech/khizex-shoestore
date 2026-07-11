@@ -1,4 +1,4 @@
-# Khizex Shoe Store
+# SoleCraft Shoe Store
 
 A modern e-commerce frontend built with **Next.js**, **React**, **TypeScript**, and **Tailwind CSS**. This project serves as an internship assignment for Khizex, demonstrating clean architecture, reusable components, and production-quality UI patterns.
 
