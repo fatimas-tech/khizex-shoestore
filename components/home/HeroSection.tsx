@@ -27,7 +27,7 @@ export default function HeroSection() {
 
             <p className="mt-6 text-lg leading-relaxed text-zinc-400">
               Discover premium footwear engineered for performance and style.
-              From the track to the street, Khizex delivers comfort that moves
+              From the track to the street, SoleCraft delivers comfort that moves
               with you.
             </p>
 
@@ -65,8 +65,8 @@ export default function HeroSection() {
           <div className="relative mx-auto w-full max-w-lg lg:max-w-none">
             <div className="relative aspect-square overflow-hidden rounded-3xl border border-zinc-800 bg-zinc-900 shadow-2xl shadow-orange-500/10">
               <Image
-                src="https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=900&q=80"
-                alt="Premium Khizex sneaker floating on a dark background"
+                src="/images/shoe2.jpg"
+                alt="Premium SoleCraft sneaker floating on a dark background"
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 50vw"
@@ -82,7 +82,7 @@ export default function HeroSection() {
               <p className="mt-1 text-sm font-semibold text-white">
                 Air Stride Pro
               </p>
-              <p className="text-sm text-orange-400">$149.99</p>
+              <p className="text-sm text-orange-400">PKR 3000</p>
             </div>
           </div>
         </div>

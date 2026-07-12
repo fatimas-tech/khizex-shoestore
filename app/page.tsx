@@ -18,7 +18,7 @@ export default function HomePage() {
               Built for Every Step
             </h2>
             <p className="mt-6 text-lg leading-relaxed text-zinc-400">
-              At Khizex, we believe great shoes should empower every journey.
+              At SoleCraft, we believe great shoes should empower every journey.
               Our designs blend cutting-edge materials with timeless aesthetics,
               delivering footwear that performs as good as it looks — whether
               you are chasing a personal best or exploring the city.

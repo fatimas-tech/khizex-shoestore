@@ -5,6 +5,7 @@ import { useState } from "react";
 import { NAV_LINKS, SITE_NAME } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 import { useScrollLock } from "@/hooks/useMediaQuery";
+import { useCart } from "@/context/CartContext";
 
 function MenuIcon({ open }: { open: boolean }) {
   return (
@@ -74,6 +75,7 @@ function CartIcon() {
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   useScrollLock(mobileOpen);
+  const { totals, openCart } = useCart();
 
   return (
     <header className="sticky top-0 z-50 border-b border-zinc-800/80 bg-zinc-950/80 backdrop-blur-lg">
@@ -116,10 +118,11 @@ export default function Navbar() {
             type="button"
             className="relative rounded-lg p-2 text-zinc-400 transition-colors hover:bg-zinc-800 hover:text-white"
             aria-label="Shopping cart"
+            onClick={openCart}
           >
             <CartIcon />
             <span className="absolute -right-0.5 -top-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-orange-500 text-[10px] font-bold text-white">
-              0
+              {totals.itemCount}
             </span>
           </button>
 

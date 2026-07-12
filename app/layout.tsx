@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import CartDrawer from "@/components/cart/CartDrawer";
 import Footer from "@/components/layout/Footer";
 import Navbar from "@/components/layout/Navbar";
+import ServiceWorkerRegister from "@/components/ServiceWorkerRegister";
+import { CartProvider } from "@/context/CartContext";
 import "./globals.css";
 
 const inter = Inter({
@@ -12,12 +15,12 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: {
-    default: "Khizex | Premium Footwear",
-    template: "%s | Khizex",
+    default: "SoleCraft | Premium Footwear",
+    template: "%s | SoleCraft",
   },
   description:
-    "Discover premium footwear engineered for performance and style. Shop running, lifestyle, basketball, and more at Khizex.",
-  keywords: ["shoes", "sneakers", "footwear", "Khizex", "running", "lifestyle"],
+    "Discover premium footwear engineered for performance and style. Shop running, lifestyle, basketball, and more at SoleCraft.",
+  keywords: ["shoes", "sneakers", "footwear", "SoleCraft", "running", "lifestyle"],
 };
 
 export default function RootLayout({
@@ -28,9 +31,13 @@ export default function RootLayout({
   return (
     <html lang="en" className={inter.variable}>
       <body className="flex min-h-screen flex-col font-sans">
-        <Navbar />
-        <main className="flex-1">{children}</main>
-        <Footer />
+        <ServiceWorkerRegister />
+        <CartProvider>
+          <Navbar />
+          <main className="flex-1">{children}</main>
+          <Footer />
+          <CartDrawer />
+        </CartProvider>
       </body>
     </html>
   );

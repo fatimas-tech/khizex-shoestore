@@ -4,14 +4,14 @@ export const FEATURED_PRODUCTS: Product[] = [
   {
     id: "ks-001",
     name: "Air Stride Pro",
-    brand: "Khizex",
+    brand: "SoleCraft",
     category: "running",
-    price: 149.99,
-    originalPrice: 179.99,
+    price: 3000,
+    originalPrice: 3500,
     description:
       "Lightweight performance runner with responsive cushioning and breathable mesh upper.",
     imageUrl:
-      "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&q=80",
+      "/images/shoe2.jpg",
     imageAlt: "Red running shoe with white sole on a vibrant background",
     colors: ["Red", "Black", "White"],
     sizes: [7, 8, 9, 10, 11, 12],
@@ -23,13 +23,13 @@ export const FEATURED_PRODUCTS: Product[] = [
   {
     id: "ks-002",
     name: "Urban Classic Low",
-    brand: "Khizex",
+    brand: "SoleCraft",
     category: "lifestyle",
-    price: 119.99,
+    price: 2800,
     description:
       "Everyday sneaker with premium leather accents and a timeless silhouette.",
     imageUrl:
-      "https://images.unsplash.com/photo-1606107557195-0a29cbb4a3d2?w=800&q=80",
+      "/images/shoe7.png",
     imageAlt: "White and green lifestyle sneaker",
     colors: ["White", "Navy", "Grey"],
     sizes: [6, 7, 8, 9, 10, 11],
@@ -40,9 +40,9 @@ export const FEATURED_PRODUCTS: Product[] = [
   {
     id: "ks-003",
     name: "Court Dominator X",
-    brand: "Khizex",
+    brand: "SoleCraft",
     category: "basketball",
-    price: 189.99,
+    price: 4000,
     description:
       "High-top basketball shoe engineered for explosive lateral movement and ankle support.",
     imageUrl:
@@ -58,14 +58,14 @@ export const FEATURED_PRODUCTS: Product[] = [
   {
     id: "ks-004",
     name: "Flex Trainer 360",
-    brand: "Khizex",
+    brand: "SoleCraft",
     category: "training",
-    price: 109.99,
-    originalPrice: 129.99,
+    price: 2500,
+    originalPrice: 2800,
     description:
       "Versatile cross-trainer with multi-directional grip and stable heel counter.",
     imageUrl:
-      "https://images.unsplash.com/photo-1605348532765-6751d2d4689a?w=800&q=80",
+      "/images/shoe5.jpg",
     imageAlt: "Grey training shoe on a neutral background",
     colors: ["Grey", "Blue", "Black"],
     sizes: [7, 8, 9, 10, 11],
@@ -76,13 +76,13 @@ export const FEATURED_PRODUCTS: Product[] = [
   {
     id: "ks-005",
     name: "Street Glide SB",
-    brand: "Khizex",
+    brand: "SoleCraft",
     category: "skateboarding",
-    price: 99.99,
+    price: 2000,
     description:
       "Durable suede upper with reinforced ollie patch and vulcanized sole for board feel.",
     imageUrl:
-      "https://images.unsplash.com/photo-1525966222134-fcfa99b8d857?w=800&q=80",
+      "/images/shoe4.jpg",
     imageAlt: "Black and white skate shoe",
     colors: ["Black", "White", "Olive"],
     sizes: [7, 8, 9, 10, 11, 12],
@@ -93,9 +93,9 @@ export const FEATURED_PRODUCTS: Product[] = [
   {
     id: "ks-006",
     name: "Velocity Boost Elite",
-    brand: "Khizex",
+    brand: "SoleCraft",
     category: "running",
-    price: 169.99,
+    price: 3200,
     description:
       "Race-day shoe with carbon-infused plate and energy-return foam for maximum speed.",
     imageUrl:
@@ -139,6 +139,6 @@ export function getRelatedProducts(
 export function formatPrice(price: number): string {
   return new Intl.NumberFormat("en-US", {
     style: "currency",
-    currency: "USD",
+    currency: "PKR",
   }).format(price);
 }

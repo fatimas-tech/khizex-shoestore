@@ -15,7 +15,7 @@ export const FOOTER_LINKS = {
     { label: "Basketball", href: "#featured" },
   ],
   company: [
-    { label: "About Khizex", href: "#about" },
+    { label: "About SoleCraft", href: "#about" },
     { label: "Careers", href: "#" },
     { label: "Press", href: "#" },
     { label: "Sustainability", href: "#" },
@@ -28,6 +28,6 @@ export const FOOTER_LINKS = {
   ],
 } as const;
 
-export const SITE_NAME = "Khizex";
+export const SITE_NAME = "SoleCraft";
 
 export const SITE_TAGLINE = "Step Into Excellence";

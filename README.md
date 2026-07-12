@@ -1,6 +1,7 @@
-# SoleCraft - Modern Shoe Store
+# SoleCraft Shoe Store
 
-A modern e-commerce shoe store built with **Next.js 15**, **React 19**, **TypeScript**, and **Tailwind CSS**.
+A modern e-commerce frontend built with **Next.js**, **React**, **TypeScript**, and **Tailwind CSS**. This project serves as an internship assignment for Khizex as a Frontend Developer Intern, demonstrating clean architecture, reusable components, and production-quality UI patterns.
+
 
 This project demonstrates a responsive shopping experience with an interactive product catalog, product detail pages, offline-ready shopping cart, Web Worker architecture, IndexedDB persistence, Service Worker support, and an interactive 3D product viewer.
 

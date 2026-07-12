@@ -1,15 +1,17 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
+import { useCart } from "@/context/CartContext";
 import { formatPrice } from "@/lib/products";
 import { cn } from "@/lib/utils";
 import type { Product } from "@/types/product";
 import AddToCartButton from "@/components/products/AddToCartButton";
 import ColorSelector from "@/components/products/ColorSelector";
+import ProductViewer3D from "@/components/products/ProductViewer3D";
 import QuantitySelector from "@/components/products/QuantitySelector";
 import SizeSelector from "@/components/products/SizeSelector";
 import StarRating from "@/components/products/StarRating";
+import Image from "next/image";
 
 interface ProductDetailsProps {
   product: Product;
@@ -20,12 +22,33 @@ export default function ProductDetails({ product, className }: ProductDetailsPro
   const [selectedSize, setSelectedSize] = useState<number | null>(null);
   const [selectedColor, setSelectedColor] = useState<string | null>(null);
   const [quantity, setQuantity] = useState(1);
+  const { addItem } = useCart();
 
   const hasDiscount =
     product.originalPrice !== undefined &&
     product.originalPrice > product.price;
 
   const canAddToCart = selectedSize !== null && selectedColor !== null;
+  const show3D = product.id === "ks-002";
+
+  function handleAddToCart() {
+    if (selectedSize === null || selectedColor === null) {
+      return;
+    }
+
+    addItem({
+      productId: product.id,
+      name: product.name,
+      brand: product.brand,
+      category: product.category,
+      price: product.price,
+      imageUrl: product.imageUrl,
+      imageAlt: product.imageAlt,
+      size: selectedSize,
+      color: selectedColor,
+      quantity,
+    });
+  }
 
   return (
     <div
@@ -35,16 +58,23 @@ export default function ProductDetails({ product, className }: ProductDetailsPro
       )}
     >
       <div className="relative aspect-square overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900">
-        <Image
-          src={product.imageUrl}
-          alt={product.imageAlt}
-          fill
-          priority
-          sizes="(max-width: 1024px) 100vw, 50vw"
-          className="object-cover"
-        />
+        {show3D ? (
+          <ProductViewer3D
+            fallbackImageUrl={product.imageUrl}
+            fallbackImageAlt={product.imageAlt}
+            colorName={selectedColor ?? product.colors[0]}
+            className="absolute inset-0"
+          />
+        ) : (
+          <Image
+            src={product.imageUrl}
+            alt={product.imageAlt}
+            fill
+            className="object-cover"
+          />
+        )}
 
-        <div className="absolute left-4 top-4 flex flex-col gap-2">
+        <div className="pointer-events-none absolute left-4 top-4 z-10 flex flex-col gap-2">
           {product.isNew && (
             <span className="rounded-full bg-orange-500 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white">
               New
@@ -105,7 +135,7 @@ export default function ProductDetails({ product, className }: ProductDetailsPro
         </div>
 
         <div className="mt-8">
-          <AddToCartButton disabled={!canAddToCart} />
+          <AddToCartButton disabled={!canAddToCart} onClick={handleAddToCart} />
           {!canAddToCart && (
             <p className="mt-3 text-sm text-zinc-500">
               Please select a size and color to add to cart.
